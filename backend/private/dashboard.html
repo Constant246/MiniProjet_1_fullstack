@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Dashboard</title>
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+
+        <!-- ===================================================================== -->
+        <!-- SIDEBAR : MENU DE NAVIGATION A GAUCHE -->
+        <!-- ===================================================================== -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-symbol">M</div>
+                <p>Virtual Dashboard</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active">
+                    <span>⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="#profile" class="menu-item">
+                    <span>♟</span>
+                    Profile
+                </a>
+
+                <a href="#utilities" class="menu-item">
+                    <span>▣</span>
+                    Utilities
+                </a>
+
+                <a href="#settings" class="menu-item">
+                    <span>⚙</span>
+                    Settings
+                </a>
+
+                <a href="#messages" class="menu-item">
+                    <span>✉</span>
+                    Messages
+                </a>
+
+                <a href="#analytics" class="menu-item">
+                    <span>◉</span>
+                    Analytics
+                </a>
+
+                <a href="#integrations" class="menu-item">
+                    <span>♧</span>
+                    Integrations
+                </a>
+            </nav>
+
+            <!-- STATISTIC EN BAS DE LA SIDEBAR -->
+            <section class="sidebar-statistics">
+
+                <div class="section-heading">
+                    <h3>Statistics</h3>
+                    <span>...</span>
+                </div>
+
+                <p>Monthly Overview</p>
+
+                <div class="mini-chart">
+                    <div class="mini-bar"></div>
+                    <div class="mini-bar"></div>
+                    <div class="mini-bar"></div>
+                    <div class="mini-bar"></div>
+                    <div class="mini-bar"></div>
+                </div>
+
+            </section>
+
+        </aside>
+
+        <!-- =================================================================== -->
+        <!-- CONTENU PRINCIPAL : CENTRE -->
+        <!-- =================================================================== -->
+        <main class="main-content" id="dashboard">
+            <!-- BARRE SUPERIEURE -->
+            <header class="topbar">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" placeholder="Search for statistics...">
+                </div>
+
+                <div class="topbar-actions">
+
+                    <div class="date-display">
+                        <span>◷</span>
+                        <p>14:02 AM Today May, 2020</p>
+                    </div>
+
+                    <button type="button" class="language-button">EN⌄</button>
+
+                    <button type="button" class="notification-button">♧</button>
+                </div>
+            </header>
+
+            <!-- BANNIERE DE BIENVENUE -->
+            <section class="welcome-banner">
+
+                <div class="welcome-text">
+                    <h1>Hello <span id="welcomeName">John Doe</span> </h1>
+                    <p>Have a nice day to Work !</p>
+                </div>
+
+                <div class="welcome-illustration">
+                    <!-- Illustration à intégrer en CSS -->
+                    <span>👨‍💻</span>
+                </div>
+            </section>
+
+            <!-- GRAPHIQUE PROFILE GROWTH -->
+            <section class="growth-section">
+
+                <div class="growth-header">
+                    <div>
+                        <h2 id="growthTitle">Yearly User Registrations</h2>
+                        <p id="growthSubtitle">Number of registered users per year</p>
+                    </div>
+
+                    <div class="period-selector">
+                        <button type="button" id="monthsButton" data-period="months">Months</button>
+                        <button type="button" id="yearsButton" class="selected" data-period="years">Years</button>
+                    </div>
+                </div>
+
+                <!-- ZONE DU GRAPHIQUE -->
+                <div class="growth-chart">
+
+                    <!-- Pour signaler que la page est en train de charger -->
+                    <div id="chartLoading" class="chart-loading">Chargement des données...</div>
+
+                    <!-- Ajouter une zone de message d'erreur -->
+                    <div id="chartError" class="chart-error">
+                        <p>Impossible de charger les données du graphique.</p>
+
+                        <button type="button" id="retryChartButton">Réessayer</button>
+                    </div>
+
+                    <div class="chart-tooltip" id="chartTooltip">
+                        <p id="tooltipPeriod">Period</p>
+                        <strong id="tooltipValue">0 users</strong>
+                    </div>
+
+                    <svg class="growth-line" viewBox="0 0 700 190" preserveAspectRatio="none"
+                        role="img" aria-label="Graphique de croissance du profil">
+
+                        <defs>
+                            <linearGradient id="chartGradient">
+                                <stop offset="0%" stop-color="#6478c8"/>
+                                <stop offset="100%" stop-color="#5265b5"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Groupe destiné aux lignes horizontales -->
+                        <g id="growthGrid"></g>
+                        
+                        <!-- path : permet de tracer la courbe -->
+                        <path 
+                            id="growthPath"
+                            d=""
+                            fill="none"
+                            stroke="url(#chartGradient)"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <!-- Pour regrouper tous les points du graphique -->
+                        <g id="growthPoints"></g>
+                    </svg>
+
+                    <div class="chart-years" id="chartYears">
+                        <span>2013</span>
+                        <span>2014</span>
+                        <span>2015</span>
+                        <span>2016</span>
+                        <span>2017</span>
+                        <span>2018</span>
+                        <span>2019</span>
+                        <span>2020</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CARTES STATISTIQUES DU BAS -->
+            <section class="bottom-statistics">
+                <article class="bottom-card">
+                    <p>Visitors</p>
+                    <h3>12,450</h3>
+                </article>
+                <article class="bottom-card">
+                    <p>Users</p>
+                    <h3>8,250</h3>
+                </article>
+                <article class="bottom-card">
+                    <p>Projects</p>
+                    <h3>500</h3>
+                </article>
+                <article class="bottom-card">
+                    <p>Growth</p>
+                    <h3>+30%</h3>
+                </article>
+            </section>
+
+        </main>
+
+        <!-- ======================================================================= -->
+        <!-- PANNEAU DROIT : INFORMATIONS -->
+        <!-- ======================================================================= -->
+        <aside class="right-panel">
+            <!-- PROFIL UTILISATEUR -->
+            <section class="profile-header" id="profile">
+                <div class="profile-avatar">👨🏻</div>
+
+                <div class="profile-information">
+                    <h2 id="userName">John Doe</h2>
+                    <p>UI Designer</p>
+                </div>
+
+                <button type="button" class="profile-menu">☰</button>
+            </section>
+
+            <!-- CARTES STATISTIQUES -->
+            <section class="right-statistics">
+                <article class="right-stat-card">
+                    <p>Total Users</p>
+                    <div>
+                        <h2 id="totalUsers">0</h2>
+                        <span>></span>
+                    </div>
+                </article>
+                <article class="right-stat-card">
+                    <p>New Users(Last 30 Days)</p>
+                    <div>
+                        <h2 id="newUsers">0</h2>
+                        <span>></span>
+                    </div>
+                </article>
+                <article class="right-stat-card">
+                    <p>Active Sessions</p>
+                    <div>
+                        <h2 id="activeSessions">0</h2>
+                        <span>></span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- CALENDRIER HEBDOMADAIRE -->
+            <section class="calendar-section">
+                <div class="calendar-days">
+
+                    <div>
+                        <span>Mo</span>
+                        <strong>12</strong>
+                    </div>
+                    <div class="calendar-selected">
+                        <span>Tu</span>
+                        <strong>13</strong>
+                    </div>
+                    <div>
+                        <span>We</span>
+                        <strong>14</strong>
+                    </div>
+                    <div>
+                        <span>Th</span>
+                        <strong>15</strong>
+                    </div>
+                    <div>
+                        <span>Fr</span>
+                        <strong>16</strong>
+                    </div>
+                    <div>
+                        <span>Sa</span>
+                        <strong>17</strong>
+                    </div>
+                    <div>
+                        <span>Su</span>
+                        <strong>18</strong>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- AUDIT -->
+            <section class="audit-section">
+                <div class="audit-header">
+                    <h3>Audit</h3>
+                    <span>Feb 1 to Mar 5</span>
+                </div>
+
+                <div class="audit-divider"></div>
+            </section>
+
+            <!-- INDICATEUR CIRCULAIRE -->
+            <section class="review-section">
+
+                <div class="progress-circle">
+
+                    <div class="progress-content">
+                        <strong>75%</strong>
+                        <span>Reviews</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DECONNEXION -->
+            <button type="button" id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+
+        </aside>
+
+    </div>
+
+    <script src="/dashboard.js" defer></script>
+</body>
+</html>
+

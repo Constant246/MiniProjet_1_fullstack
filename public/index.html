@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <main class="auth-container">
+
+        <section class="auth-card" id="loginPage">
+
+            <!-- Logo -->
+            <div class="logo">
+                🔐
+            </div>
+
+            <!-- Titre -->
+            <h1>Welcome</h1>
+
+            <p class="subtitle">Login to continue your journey</p>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <!-- Email Input -->
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Email Address" required>
+                    
+                </div>
+
+                <!-- Password -->
+                <div class="input-group password-group">
+
+                    <label for="password">Password</label>
+
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+
+                    <button type="button" id="passwordToggle" class="password-toggle">
+                        👁️ 
+                    </button>
+                </div>
+
+                <!-- Options -->
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        <span>Remember Me</span>
+                    </label>
+                    <a href="#" class="forgot">Forgot Password?</a>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="login-button">Login</button>
+            </form>
+
+            <!-- Register -->
+            <div class="register-link">
+
+                <span>Don't have an account?</span>
+                <button type="button" id="registerButton"> + </button>
+            </div>
+
+            <!-- Social Login -->
+            <div class="social-login">
+
+                <button>G</button>
+                <button>f</button>
+                <button>In</button>
+
+            </div>
+
+        </section>
+
+        <!-- La page Création de Compte -->
+        <section class="auth-card register-card hidden" id="registerPage">
+            <!-- Logo -->
+            <div class="logo">
+                ✨
+            </div>
+
+            <!-- Titre -->
+            <h1>Create Account</h1>
+
+            <p class="subtitle">Start your journey with Us</p>
+
+            <!-- Register Form -->
+            <form id="registerForm" novalidate>
+                <!-- Nom complet -->
+                <div class="input-group">
+                    <input type="text" id="fullName" name="fullName" placeholder="Full Name" required>
+
+                    <small class="error-message" id="nameError"></small>
+                </div>
+
+
+                <!-- Email Input -->
+                <div class="input-group">
+                    <input type="email" id="registerEmail" name="registerEmail" placeholder="Email Address" required>
+
+                    <!-- Message d'erreur pour l'email -->
+                    <small class="error-message" id="emailError"></small>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group password-group">
+                    <input type="password" id="registerPassword" name="password" placeholder="Password" required>
+
+                    <button type="button" id="registerPasswordToggle" class="password-toggle">
+                        👁️ 
+                    </button>
+
+                    <small class="error-message" id="passwordError"></small>
+
+                    <!-- Pour voir si un mot de passe est fort ou non -->
+                    <div class="password-strength">
+
+                        <div class="strength-bar">
+
+                            <div class="strength-progress" id="strengthProgress"></div>
+
+                        </div>
+
+                        <small id="strengthText"></small>
+                    </div>
+
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+
+                    <small class="error-message" id="confirmPasswordError"></small>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="login-button">Create Account</button>
+                <!-- Zone d'affichage -->
+                <div id="registerMessage" class="message"></div>
+            </form>
+
+            <!-- Back to Login -->
+            <div class="register-link">
+                <span>Already have an account?</span>
+
+                <button type="button" id="backToLogin"> < </button>
+            </div>
+
+        </section>
+
+        <!-- Espace Utilisateur : visible une fois connecté -->
+        <section class="auth-card user-card hidden" id="userArea">
+            <div class="logo">👤</div>
+
+            <h1>Welcome !</h1>
+
+            <p class="subtitle">You are successfully logged in.</p>
+
+            <div class="user-info">
+                <p class="user-label">Connected Account</p>
+                <h2 id="userName"></h2>
+                <p class="user-status"> <span class="status-dot"></span> Account active</p>
+            </div>
+
+            <button type="button" id="logoutButton" class="logout-button">
+                <span>↪</span>
+                Logout
+            </button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
