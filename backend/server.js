@@ -10,7 +10,7 @@ const pgSession = require("connect-pg-simple")(session);
 
 // On crée notre application 'Express'
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // On va importer notre connexion à la base de données PostgreSQL
 const pool = require("./db");

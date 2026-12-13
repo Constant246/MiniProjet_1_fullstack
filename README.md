@@ -141,6 +141,10 @@ Accéder ensuite à l'application depuis un navigateur :
 http://localhost:3000
 ```
 
+Par défaut, le serveur utilise le port 3000.
+Il est également possible de définir un port personnalisé à l'aide
+de la variable d'environnement PORT.
+
 ## Structure technique
 
 ### Frontend
