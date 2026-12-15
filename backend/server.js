@@ -8,6 +8,9 @@ const argon2 = require("argon2");
 const session = require("express-session");
 const pgSession = require("connect-pg-simple")(session);
 
+// Pour connecter notre fichier de validation au back
+const validateRegistration = require("./validators/registration");
+
 // On crée notre application 'Express'
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -93,47 +96,7 @@ app.get("/", (req, res) =>{
     res.sendFile(path.join(__dirname, "..", "public", "index.html"));
 });
 
-// =======================================================
-// VALIDATION DES DONNÉES D'INSCRIPTION
-// =======================================================
 
-// Pour que le serveur vérifie la confirmation du mot de passe dans le Backend
-function validateRegistration(data) {
-    if (!data || typeof data !== "object") {
-        return "Données d'inscription invalides.";
-    }
-
-    const { fullName, email, password, confirmPassword } = data;
-
-    // Vérification du nom
-    if (typeof fullName !== "string" || !fullName.trim()) {
-        return "Le nom est Obligatoire.";
-    }
-
-    if (fullName.trim().length > 100){
-        return "Le nom ne doit pas dépasser 100 caractères.";
-    }
-
-    // Vérification de l'email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (typeof email !== "string" || !emailRegex.test(email.trim()) || email.trim().length > 255) {
-        return "L'email est invalide.";
-    }
-
-    // Vérification du mot de passe
-    if (typeof password !== "string" || password.length < 8) {
-        return "Le mot de passe doit contenir au moins 8 caractères.";
-    }
-
-    // Vérification de la confirmation du mot de passe
-    if (typeof confirmPassword !== "string" || password !== confirmPassword) {
-        return "Les mots de passe ne correspondent pas.";
-    }
-
-    // Si toutes les validations passent, on retourne null (aucune erreur)
-    return null; 
-}
 // =======================================================
 // ROUTE D'INSCRIPTION
 // =======================================================

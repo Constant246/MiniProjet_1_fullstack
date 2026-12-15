@@ -1,0 +1,44 @@
+name: Backend CI
+
+# Déclencher le workflow lors d'un push ou d'un pull request sur main
+on: 
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Verification du backend
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      # Etape 1: récupérer le code du dépot
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Etape 2: installer Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      # Etape 3: installer les dépendances
+      - name: Install dependencies
+        run: npm ci
+
+      # Etape 4: vérifier la syntaxe Javascript
+      - name: Check JavaScript syntax
+        run: npm run check
+
+      # Etape 5: exécuter les tests automatisés
+      - name: Run automated tests
+        run: npm test
+

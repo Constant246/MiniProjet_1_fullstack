@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/registration.test.js",
+    "check": "node --check server.js && node --check db.js && node --check validators/registration.js && node --check test-db.js && node --check test-register.js",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
